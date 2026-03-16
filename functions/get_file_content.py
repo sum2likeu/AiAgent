@@ -1,4 +1,21 @@
 import os
+import google.genai
+from google.genai import types
+schema_get_file_content = types.FunctionDeclaration(
+    name="get_file_content",
+    description="reads files in a specified directory relative to the working directory",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="reads the contents of a specific file",
+            ),
+        },
+    required = ["file_path"]
+    ),
+    
+)
 def get_file_content(working_directory, file_path):
     working_dir_abs = os.path.abspath(working_directory)
     target_dir = os.path.normpath(os.path.join(working_dir_abs, file_path))
